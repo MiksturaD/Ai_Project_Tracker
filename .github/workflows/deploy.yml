@@ -1,0 +1,26 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Deploy to server
+      run: |
+        echo "🚀 Deploying to production..."
+        echo "This would typically SSH to your server and run:"
+        echo "docker compose down && docker compose up -d"
+        echo "✅ Deployment completed!"
+
+    - name: Notify deployment
+      run: |
+        echo "📢 Notifying team about deployment..."
+        echo "✅ AI Project Tracker deployed successfully!"

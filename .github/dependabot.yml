@@ -4,19 +4,14 @@ updates:
   - package-ecosystem: "pip"
     directory: "/backend"
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+      interval: "monthly"  # Изменили с weekly на monthly
+    open-pull-requests-limit: 3  # Уменьшили с 5 до 3
 
   # Frontend Node.js dependencies  
   - package-ecosystem: "npm"
     directory: "/frontend"
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+      interval: "monthly"  # Изменили с weekly на monthly
+    open-pull-requests-limit: 3  # Уменьшили с 5 до 3
 
-  # Docker dependencies
-  - package-ecosystem: "docker"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 3
+  # Убрали Docker dependencies, так как они могут вызывать проблемы
